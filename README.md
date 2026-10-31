@@ -32,9 +32,14 @@ fulltext/             全文検索
 このフォルダの中身はすべて、このリポジトリの外にある変換プログラム
 `shinbun/program/convert_shinbun_to_html.ps1`（索引の作成は `shinbun/program/shinbun_search.cs`）が、
 元データ `shinbun/data/*.xml`（TEI、1 号 1 ファイル）から生成する。
+各号のページ（`docs/`）の中身は `shinbun/program/doc.xsl`（XSLT 1.0）が号の TEI から作る（司法省日誌と同じ作り）。
+変換プログラムは、全文検索の索引・トップページを作り、前後の号と目次の見出しを doc.xsl に渡す。
 
 元データを変えたら、`shinbun/` 直下で:
 
 ```
 powershell -File program\convert_shinbun_to_html.ps1
 ```
+
+変換は、中身が変わったファイルだけを書き出し、今回出さなかった号のページだけを消す（中身の同じファイルは書き直さないので、Dropbox で同期されない）。
+書き出す中身は、まずこのリポジトリの git の版（最後にコミット・git add した版。ファイルがそのときのままのとき）と、次に前回書き出した版（大きさとハッシュの記録 `shinbun/build/written/shinbun.tsv`）と比べる（このリポジトリのファイルは読まない）。
