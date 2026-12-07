@@ -18,7 +18,7 @@
 </script>
 <title>号外（明治35年3月19日） | 法律新聞</title>
 <meta name="description" content="『法律新聞』号外（明治35年3月19日）の本文">
-<link rel="stylesheet" href="../style.css?v=57a7fd0b6621">
+<link rel="stylesheet" href="../style.css?v=8bc8c3c042ba">
 </head>
 <body class="bg-gray-50 text-gray-900 min-h-screen font-sans">
 <a class="skip" href="#main">本文へ移動</a>
@@ -33,7 +33,7 @@
   
   <div class="mb-6 fade-down"><p class="site-title text-2xl font-bold text-gray-900 tracking-wide"><a href="../">法律新聞</a></p></div>
   
-  <p class="doc-back doc-back-top" id="back-wrap" hidden=""><a id="back-link" href="../">← 検索結果に戻る</a></p>
+  <div class="doc-back-top"><a id="back-link" href="../">← 法律新聞</a><div class="toolbar" role="toolbar" aria-label="表示の設定"><button type="button" class="tool" data-action="normalize" data-root=".doc-body" data-table="../kanji.json?v=8bc8c3c042ba" aria-pressed="false">新字体で表示</button><button type="button" class="tool" data-action="highlight" aria-pressed="true" hidden="">検索語を強調</button></div></div>
 
   <div class="mb-6 fade-down">
     <h1 id="top" class="text-xl font-bold text-gray-900 tracking-wide">号外</h1>
@@ -42,12 +42,9 @@
 
 <details class="doc-toc"><summary>目次</summary><div class="toc-body"><ul><li><a href="#shinbun_g001-01">東京各市場非移轉意見</a><span class="toc-type">東京各市場非移轉意見</span></li></ul></div></details>
 
-
-<div class="toolbar" role="toolbar" aria-label="表示の設定"><button type="button" class="tool" data-action="normalize" data-root=".doc-body" data-table="../kanji.json?v=57a7fd0b6621" aria-pressed="false">新字体で表示</button><button type="button" class="tool" data-action="highlight" aria-pressed="true" hidden="">検索語を強調</button></div>
-
 <section class="doc-body">
 <article class="entry article" id="shinbun_g001-01">
-<div class="entry-meta"><span class="badge">東京各市場非移轉意見</span></div>
+<div class="entry-meta"><span class="badge">東京各市場非移轉意見</span><a class="to-top" href="#top">↑先頭へ</a></div>
 <h3 class="art-title">東京各市場非移轉意見</h3>
 <p class="tx">○市區改正と魚鳥青物各市場非移轉</p>
 <p class="tx">高木益太郎</p>
@@ -177,8 +174,8 @@
     </div>
   </div>
 </footer>
-<script src="../fulltext/search.js?v=57a7fd0b6621" defer></script>
-<script src="../jitai.js?v=57a7fd0b6621" defer></script>
+<script src="../fulltext/search.js?v=8bc8c3c042ba" defer></script>
+<script src="../jitai.js?v=8bc8c3c042ba" defer></script>
 <script>
 // 全文検索の結果から開かれたとき（?q=…）は、本文中の検索語を強調して該当の記事へ移る。
 // 強調した語があれば、右上の「検索語を強調」を出す（押すと強調を消す・戻す）
@@ -195,14 +192,14 @@ addEventListener('DOMContentLoaded', () => (window.jitaiWait = Search.highlightF
   });
 }));
 </script><script>
-// 全文検索の結果から開かれたとき（?q=…）は、サイト名の下に「← 検索結果に戻る」を出す（司法省日誌と同じ）。
+// 全文検索の結果から開かれたとき（?q=…）は、上端の帯のリンク「← 法律新聞」を「← 検索結果に戻る」にする（司法省日誌と同じ）。
 // 検索結果ページから来た場合は、目次などで移動して増えた履歴もまとめて遡って戻る
 // （検索結果のページ番号・スクロール位置がそのまま戻る）。別タブで開いた等で戻る先が無いときは同じ検索語で開き直す
 (function () {
   var q = new URLSearchParams(location.search).get('q');
   if (!q) return;
   var link = document.getElementById('back-link');
-  document.getElementById('back-wrap').hidden = false;
+  link.textContent = '← 検索結果に戻る';
   link.href = '../#search?' + new URLSearchParams({ q: q });
   var top = new URL('../', location.href).pathname;
   var fromSearch = false;

@@ -66,8 +66,12 @@
   border-bottom: 1px dashed var(--border);
 }
 .entry-meta .page { margin-left: auto; font-size: 0.75rem; color: var(--muted); }
+/* 記事ごとの「↑先頭へ」（右端。面の番号があればその後ろ） */
+.entry-meta .to-top { margin-left: auto; font-size: 0.75rem; color: var(--muted); text-decoration: none; white-space: nowrap; }
+.entry-meta .page + .to-top { margin-left: 0; }
+.entry-meta .to-top:hover { color: var(--accent); text-decoration: underline; }
 
-.article { scroll-margin-top: 48px; }  /* 上端に固定した「← 検索結果に戻る」に隠れないように */
+#top, .article { scroll-margin-top: 56px; }  /* 号の見出し・記事が、上端に固定した帯に隠れないように */
 .article:target, .sec-note:target { outline: 3px solid #eda100; outline-offset: 2px; }
 
 /* ── 本文 ── */
@@ -97,7 +101,7 @@
   background: #f9fafb;
   border-left: 3px solid #d1d5db;
   border-radius: 3px;
-  scroll-margin-top: 48px;
+  scroll-margin-top: 56px;
 }
 
 /* ── 前後の号 ── */
@@ -142,17 +146,27 @@
 .doc-back { margin: 0 0 8px; font-size: 0.875rem; }
 .doc-back a { color: var(--accent); text-decoration: none; }
 .doc-back a:hover { text-decoration: underline; }
-/* 上端の「← 一覧」は、スクロールしても画面の上端に残す（帯の背景・下線は画面の幅いっぱいに出す） */
+/* 各号のページの上端の帯（左に「← 検索結果に戻る」、右に表示の切り替え）は、スクロールしても画面の上端に残す
+   （帯の背景・下線は画面の幅いっぱいに出す。司法省日誌と同じ） */
 .doc-back-top {
   position: sticky;
   top: 0;
   z-index: 40;
-  margin: 0 0 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin: 0 0 16px;
   padding: 8px 0;
+  font-size: 0.875rem;
   background: #f9fafb;
   box-shadow: 0 0 0 100vmax #f9fafb, 0 1px 0 100vmax #e5e7eb;
   clip-path: inset(0 -100vmax -1px -100vmax);
 }
+.doc-back-top > a { color: var(--accent); text-decoration: none; }
+.doc-back-top > a:hover { text-decoration: underline; }
+.doc-back-top > a[hidden] { display: none; }
+.doc-back-top .toolbar { margin: 0 0 0 auto; }
 .src-file { margin-left: 16px; color: #9ca3af; font-size: 0.75rem; }
 
 .doc-toc {
