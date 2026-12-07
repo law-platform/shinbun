@@ -18,25 +18,32 @@
 </script>
 <title>第13号（明治33年12月17日） | 法律新聞</title>
 <meta name="description" content="『法律新聞』第13号（明治33年12月17日）の本文">
-<link rel="stylesheet" href="../style.css?v=4d9abc0bf6a5">
+<link rel="stylesheet" href="../style.css?v=57a7fd0b6621">
 </head>
 <body class="bg-gray-50 text-gray-900 min-h-screen font-sans">
+<a class="skip" href="#main">本文へ移動</a>
 
 <header class="lp-header">
   <div class="lp-header-inner">
-    <div class="title-box"><h1 class="lp-title"><a href="https://law-platform.jp/">法律情報基盤</a></h1><h2 class="lp-subtitle"><a href="https://law-platform.jp/"> - Legal Information Platform - </a></h2></div>
+    <div class="title-box"><p class="lp-title"><a href="https://law-platform.jp/">法律情報基盤</a></p><p class="lp-subtitle"><a href="https://law-platform.jp/"> - Legal Information Platform - </a></p></div>
   </div>
 </header>
 
-<div class="max-w-3xl mx-auto px-4 pt-8">
-  <p class="doc-back doc-back-top"><a id="back-link" href="../">← 法律新聞</a></p>
+<div class="max-w-3xl mx-auto px-4 pt-8" id="main">
+  
+  <div class="mb-6 fade-down"><p class="site-title text-2xl font-bold text-gray-900 tracking-wide"><a href="../">法律新聞</a></p></div>
+  
+  <p class="doc-back doc-back-top" id="back-wrap" hidden=""><a id="back-link" href="../">← 検索結果に戻る</a></p>
 
   <div class="mb-6 fade-down">
-    <h1 id="top" class="text-2xl font-bold text-gray-900 tracking-wide">法律新聞　第13号</h1>
+    <h1 id="top" class="text-xl font-bold text-gray-900 tracking-wide">第13号</h1>
     <p class="mt-2 text-sm text-gray-500">明治33年12月17日（1900-12-17）・記事 17 件</p>
   </div>
 
 <details class="doc-toc"><summary>目次</summary><div class="toc-body"><h3>論説</h3><ul><li><a href="#shinbun0013_01-01">東京市公民會</a></li><li><a href="#shinbun0013_01-02">隨感隨筆（二）</a></li></ul><h3>判决例</h3><ul><li><a href="#shinbun0013_02-01">◎名譽囘復及損害要償事件（勢和鐵道事件）</a><span class="toc-type">判決例</span></li><li><a href="#shinbun0013_02-02">◎保險金請求事件</a><span class="toc-type">判決例</span></li><li><a href="#shinbun0013_02-03">◎訴訟代理謝金請求控訴事件</a><span class="toc-type">判決例</span></li><li><a href="#shinbun0013_02-04">◎破産申請却下决定に對する抗告事件</a><span class="toc-type">判決例</span></li><li><a href="#shinbun0013_02-05">◎家屋明渡請求事件</a><span class="toc-type">判決例</span></li><li><a href="#shinbun0013_02-06">◎約束手形金請求事件</a><span class="toc-type">判決例</span></li><li><a href="#shinbun0013_02-07">◎監守盜上告事件</a><span class="toc-type">判決例</span></li></ul><h3>外國判例</h3><ul><li><a href="#shinbun0013_03-01">◎勞働災害法適用事件</a><span class="toc-type">外国判例</span></li></ul><h3>雑報</h3><ul><li><a href="#shinbun0013_04-01">◎一瀬檢事長の談話</a></li><li><a href="#shinbun0013_04-02">◎會社役員住所變更登記に就て</a></li><li><a href="#shinbun0013_04-03">◎奇怪なる診斷書</a></li><li><a href="#shinbun0013_04-04">◎退職給與金請求に關する行政訴訟</a></li><li><a href="#shinbun0013_04-05">◎東京辯護士常議員會</a></li><li><a href="#shinbun0013_04-06">◎中井銀行の業務擴張</a></li></ul><h3>講談</h3><ul><li><a href="#shinbun0013_05-01">町奉行跡部甲斐守</a></li></ul></div></details>
+
+
+<div class="toolbar" role="toolbar" aria-label="表示の設定"><button type="button" class="tool" data-action="normalize" data-root=".doc-body" data-table="../kanji.json?v=57a7fd0b6621" aria-pressed="false">新字体で表示</button><button type="button" class="tool" data-action="highlight" aria-pressed="true" hidden="">検索語を強調</button></div>
 
 <section class="doc-body">
 <h2 class="sec-label" id="sec1">論説</h2>
@@ -212,19 +219,32 @@
     </div>
   </div>
 </footer>
-<script src="../fulltext/fulltext.js?v=4d9abc0bf6a5" defer></script>
+<script src="../fulltext/search.js?v=57a7fd0b6621" defer></script>
+<script src="../jitai.js?v=57a7fd0b6621" defer></script>
 <script>
-// 全文検索の結果から開かれたとき（?q=…）は、本文中の検索語を強調して該当の記事へ移る
-addEventListener('DOMContentLoaded', () => FullTextSearch.highlightFromQuery({ base: '../fulltext/', root: '.doc-body' }));
+// 全文検索の結果から開かれたとき（?q=…）は、本文中の検索語を強調して該当の記事へ移る。
+// 強調した語があれば、右上の「検索語を強調」を出す（押すと強調を消す・戻す）
+// 強調が済むまで「新字体で表示」の置き換えを待ってもらう（jitai.js の window.jitaiWait）
+addEventListener('DOMContentLoaded', () => (window.jitaiWait = Search.highlightFromQuery({ base: '../fulltext/', root: '.doc-body' })).then(() => {
+  var body = document.querySelector('.doc-body');
+  var btn = document.querySelector('.toolbar [data-action="highlight"]');
+  if (!body.querySelector('mark.search-hl') || !btn) return;
+  btn.hidden = false;
+  btn.addEventListener('click', function () {
+    var on = btn.getAttribute('aria-pressed') !== 'true';
+    btn.setAttribute('aria-pressed', String(on));
+    body.classList.toggle('no-hl', !on);
+  });
+}));
 </script><script>
-// 全文検索の結果から開かれたとき（?q=…）は、上端のリンクを「← 検索結果に戻る」にする（司法省日誌と同じ）。
+// 全文検索の結果から開かれたとき（?q=…）は、サイト名の下に「← 検索結果に戻る」を出す（司法省日誌と同じ）。
 // 検索結果ページから来た場合は、目次などで移動して増えた履歴もまとめて遡って戻る
 // （検索結果のページ番号・スクロール位置がそのまま戻る）。別タブで開いた等で戻る先が無いときは同じ検索語で開き直す
 (function () {
   var q = new URLSearchParams(location.search).get('q');
   if (!q) return;
   var link = document.getElementById('back-link');
-  link.textContent = '← 検索結果に戻る';
+  document.getElementById('back-wrap').hidden = false;
   link.href = '../#search?' + new URLSearchParams({ q: q });
   var top = new URL('../', location.href).pathname;
   var fromSearch = false;
